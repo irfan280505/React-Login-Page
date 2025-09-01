@@ -1,17 +1,42 @@
+// src/components/Login.jsx
 import React, { useState } from "react";
 import { Container, Row, Col, Form, Button } from "react-bootstrap";
 import { FaFacebookF, FaTwitter, FaGithub, FaGoogle } from "react-icons/fa";
-import { TextField, InputAdornment, IconButton } from "@mui/material";
-import { Visibility, VisibilityOff } from "@mui/icons-material";
+import { TextField } from "@mui/material";
+import { Link } from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
 import backlogin from "../components/images/backlogin.jpg";
 
-export default function ModernLogin() {
-  const [showPassword, setShowPassword] = useState(false);
+export default function Login() {
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+
+  // validation: 8+ chars, 1 uppercase, 1 special char
+  const validateInput = (value) => {
+    const regex = /^(?=.*[A-Z])(?=.*[!@#$%^&*(),.?":{}|<>]).{8,}$/;
+    return regex.test(value);
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    alert("Login submitted");
+
+    if (!validateInput(username)) {
+      alert(
+        "❌ Username must contain at least 8 characters, 1 uppercase letter, and 1 special character."
+      );
+      return;
+    }
+
+    if (!validateInput(password)) {
+      alert(
+        "❌ Password must contain at least 8 characters, 1 uppercase letter, and 1 special character."
+      );
+      return;
+    }
+
+    alert(`✅ Login submitted\nUsername: ${username}\nPassword: ${password}`);
+    setUsername("");
+    setPassword("");
   };
 
   return (
@@ -21,19 +46,13 @@ export default function ModernLogin() {
         background: "linear-gradient(135deg, #0f2027, #203a43, #2c5364)",
       }}
     >
-      <Container fluid className="px-3 px-md-4">
+      <Container fluid className="px-3 px-md-4 login-card">
         <Row className="align-items-center justify-content-center">
+          {/* Left Stats Panel */}
           <Col
             md={6}
             className="d-none d-md-flex flex-column align-items-center justify-content-center text-center"
           >
-            <img
-              src="https://cdn3d.iconscout.com/3d/premium/thumb/businessman-walking-3d-illustration-download-in-png-blend-fbx-gltf-file-formats--walking-man-business-illustrations-4608471.png"
-              alt="illustration"
-              className="img-fluid"
-              style={{ maxHeight: "420px" }}
-            />
-
             <div className="d-flex gap-3 mt-4">
               <div className="stats-box">
                 <h6 className="mb-1 text-info">Profit</h6>
@@ -50,6 +69,7 @@ export default function ModernLogin() {
             </div>
           </Col>
 
+          {/* Login Card */}
           <Col
             xs={12}
             md={5}
@@ -65,20 +85,23 @@ export default function ModernLogin() {
             <div className="login-overlay">
               <div className="mb-4 text-center">
                 <h2 className="fw-bold text-white fs-3 fs-md-2">
-                  Welcome to Vuexy! 👋
+                  Welcome to Panzz! 👋
                 </h2>
                 <p className="text-light-50 small">
                   Please sign-in to your account and start the adventure
                 </p>
               </div>
 
+              {/* Login Form */}
               <Form onSubmit={handleSubmit}>
-                {/* Username Field */}
+                {/* Username */}
                 <TextField
                   fullWidth
                   label="Username"
                   variant="outlined"
                   margin="normal"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
                   InputProps={{
                     style: {
                       color: "white",
@@ -96,30 +119,21 @@ export default function ModernLogin() {
                   }}
                 />
 
-                {/* Password Field */}
+                {/* Password */}
                 <TextField
                   fullWidth
                   label="Password"
                   variant="outlined"
-                  type={showPassword ? "text" : "password"}
+                  type="password"
                   margin="normal"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
                   InputProps={{
                     style: {
                       color: "white",
                       borderRadius: "12px",
                       boxShadow: "0 0 8px rgba(0,0,0,0.8)",
                     },
-                    endAdornment: (
-                      <InputAdornment position="end">
-                        <IconButton
-                          onClick={() => setShowPassword((prev) => !prev)}
-                          edge="end"
-                          style={{ color: "#bbb" }}
-                        >
-                          {showPassword ? <VisibilityOff /> : <Visibility />}
-                        </IconButton>
-                      </InputAdornment>
-                    ),
                   }}
                   InputLabelProps={{ style: { color: "#bbb" } }}
                   sx={{
@@ -132,13 +146,13 @@ export default function ModernLogin() {
                 />
 
                 <div className="d-flex justify-content-center mt-2">
-                  <a
-                    href="#!"
+                  <Link
+                    to="#!"
                     className="text-decoration-none fw-bold small"
                     style={{ color: "white" }}
                   >
                     Forgot password?
-                  </a>
+                  </Link>
                 </div>
 
                 <Button type="submit" className="w-100 mt-4 login-btn">
@@ -146,17 +160,24 @@ export default function ModernLogin() {
                 </Button>
               </Form>
 
+             
+
+              {/* Create Account Link */}
               <div className="text-center mt-4">
                 <span className="text-light small">New on our platform?</span>{" "}
-                <a href="#!" className="text-warning fw-bold small">
+                <Link
+                  to="/create-account"
+                  className="text-warning fw-bold small"
+                >
                   Create an account
-                </a>
+                </Link>
               </div>
 
+
+               {/* Or and Social Login */}
               <div className="text-center my-4 text-light small">
                 ────── or ──────
               </div>
-
               <div className="d-flex justify-content-center gap-3 flex-wrap">
                 <a
                   href="https://www.facebook.com"
@@ -196,12 +217,8 @@ export default function ModernLogin() {
         </Row>
       </Container>
 
+      {/* Inline CSS */}
       <style>{`
-        .text-gradient {
-          background: linear-gradient(90deg,#6a11cb,#2575fc);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-        }
         .hover-icon:hover {
           color: #2575fc !important;
           transform: scale(1.2);
@@ -237,23 +254,31 @@ export default function ModernLogin() {
           color: white !important;
           border: 1px solid white !important;
         }
-      /* Mobile Responsive */
-  @media (max-width: 768px) {
-    .login-overlay {
-      padding: 15px; /* lighter padding on mobile */
-    }
-    .login-btn {
-      padding: 10px;
-      font-size: 14px;
-    }
-    h2 {
-      font-size: 20px !important;
-    }
-    p, .small {
-      font-size: 13px !important;
-    }
-  }
-`}</style>
+         /* MOBILE VIEW */
+        @media (max-width: 768px) {
+
+         .login-card {
+             margin: 5px;          
+          }
+
+          .login-overlay { 
+            padding: 25px 20px; /* increased padding for mobile */
+          }
+          .login-btn { 
+            padding: 12px; 
+            font-size: 15px; 
+          }
+          h2 { 
+            font-size: 22px !important; 
+          }
+          p, .small { 
+            font-size: 14px !important; 
+          }
+          .d-flex.flex-wrap { 
+            justify-content: center; 
+          }
+        }
+      `}</style>
     </div>
   );
 }
